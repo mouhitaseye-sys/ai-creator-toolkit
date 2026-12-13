@@ -1,19 +1,39 @@
 
 def generate_ideas(topic, number=5):
-    """Generate video ideas for a given topic."""
+    """Generate creative video ideas for YouTube."""
 
-    ideas = []
+    templates = [
+        f"5 cosas sorprendentes sobre {topic}",
+        f"Lo que nadie te cuenta sobre {topic}",
+        f"¿Qué pasaría si {topic} desapareciera?",
+        f"Los mayores misterios de {topic}",
+        f"El lado desconocido de {topic}",
+        f"Errores que debes evitar con {topic}",
+        f"10 curiosidades de {topic}",
+        f"La increíble historia detrás de {topic}",
+    ]
 
-    for i in range(number):
-        ideas.append(
-            f"{topic}: Idea de vídeo número {i + 1}"
-        )
+    return templates[:number]
 
-    return ideas
+
+def main():
+    print("\n🎬 AI CREATOR TOOLKIT")
+    print("----------------------")
+
+    topic = input("Introduce el tema de tu vídeo: ")
+
+    if not topic.strip():
+        print("Por favor, introduce un tema.")
+        return
+
+    ideas = generate_ideas(topic)
+
+    print("\n💡 IDEAS PARA TUS VÍDEOS:\n")
+
+    for index, idea in enumerate(ideas, start=1):
+        print(f"{index}. {idea}")
 
 
 if __name__ == "__main__":
-    topic = input("Introduce un tema para tu vídeo: ")
+    main()
 
-    for idea in generate_ideas(topic):
-        print("🎬", idea)
